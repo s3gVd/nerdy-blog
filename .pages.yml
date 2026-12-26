@@ -11,6 +11,7 @@ content:
     fields:
       - { name: title, type: string, required: true }
       - { name: date, type: date, required: true }
+      - { name: cover, type: image }
       - { name: summary, type: text }
       - { name: tags, type: string, list: true }
       - { name: draft, type: boolean }
