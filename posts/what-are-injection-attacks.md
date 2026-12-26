@@ -1,6 +1,7 @@
 ---
 title: WHAT ARE INJECTION ATTACKS?
 date: 2026-12-26
+cover: /images/Injection Attack Breaching Digital Shield.png
 summary: Injection attacks explained in a non-technical way
 tags:
   - Cyber Security
