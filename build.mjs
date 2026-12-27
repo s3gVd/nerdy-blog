@@ -29,7 +29,7 @@ const layout = (title, body) => `<!doctype html>
 <link rel="stylesheet" href="${BASE}/style.css">
 </head>
 <body>
-<header class="nav"><a class="brand" href="${BASE}/">${TITLE}</a><nav><a href="${BASE}/">Blog</a><a href="https://github.com/s3gVd" target="blank">GitHub</a></nav></header>
+<header class="nav"><a class="brand" href="${BASE}/">${TITLE}</a><nav><a href="https://tlotliso-portfolio.netlify.app/" target="_blank">Portfolio</a><a href="https://github.com/s3gVd" target="blank">GitHub</a></nav></header>
 ${body}
 </body>
 </html>`;
