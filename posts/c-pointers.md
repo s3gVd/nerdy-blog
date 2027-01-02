@@ -14,27 +14,23 @@ A pointer is a variable that stores the address of another variable.
 
 ## Why Pointers?
 
-Pointers have many uses but I'm going to focus on variables and value manipulation. In C, values are allocated and stored in memory when declared and in doing so, you have to work with them a little differently. In some languages, a function can be set up to change your original variable directly, but C passes a copy of the value, so even after updating it in the function, the original value stays the same.
+Pointers have many uses but I'm going to focus on variables and value manipulation. In C, values are allocated and stored in memory when declared and in doing so, you have to work with them a little differently. C passes a copy of the value, so even after updating it in the function, the original value stays the same.
 
 Take this for instance:
 
-C++:
+Java:
 
-```cpp
-#include <iostream>
-
-void update(int &y) {
+```java
+void update(int y) {
     y = 200;
 }
 
-int main() {
+void main() {
     int x = 5;
     update(x);
-    std::cout << x;
+    System.out.println(x); // 5
 }
 ```
-
-This code will output `x` as 200, because `y` is a reference, which is another name for `x`.
 
 C:
 
@@ -48,14 +44,30 @@ void update(int y) {
 int main(void) {
     int x = 5;
     update(x);
-    printf("%d", x);
+    printf("%d", x); // 5
 }
 ```
 
-But this will output `x` as 5, because the function only changed its copy.
+Both output `x` as 5, because each function only changed its copy.
 
-In order to understand how C passes values look at this example.  
-Let's use a normal array (not in any language)
+In Java, I'd have to return the new value or put it inside an object to make `x` become 200. In C, I can pass the variable's address and let the function change it directly:
+
+```c
+#include <stdio.h>
+
+void update(int *y) {
+    *y = 200;
+}
+
+int main(void) {
+    int x = 5;
+    update(&x);
+    printf("%d", x); // 200
+}
+```
+
+In order to understand how C passes values look at this example.
+Let's use a normal array (not in any language):
 
 ```text
 nums = {10, 20, 30, 40, 50}
@@ -66,14 +78,14 @@ Now passing variables in C is like passing the value of the element instead of i
 e.g.
 
 ```text
-update(20)
+update(20)  // here you're just passing 20 and not the actual value in the array
 ```
 
 Instead of:
 
 ```text
-update(position 1 of nums)
+update(nums[1])  // here you're passing the position of the value in the array
 ```
 
-No matter what you do with the passed parameter, the value won't change if you pass the value instead of the position.
+No matter what you do with the passed parameter, the value won't change if you pass the value instead of the position. Passing the postion allows you the possibilities to make some changes to the value in the array  
 Pointers are like passing the position: if you don't pass a pointer to a function, the original value won't change no matter what you do in that function. In C, you get a variable's address with `&` and reach the value there with `*`.
